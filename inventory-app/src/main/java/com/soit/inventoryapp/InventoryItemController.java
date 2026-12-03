@@ -53,9 +53,51 @@ public class InventoryItemController {
 
     }
 
-    @GetMapping("/delete")
+    @PostMapping("/delete")
     public String delete(@RequestParam("theInventoryItemId") int theId){
         inventoryItemService.deleteById(theId);
         return "redirect:/Inventory/list";
     }
+
+    @GetMapping("/reports")
+    public String inventoryReport(Model theModel) {
+
+        // Retrieve all inventory records
+        List<InventoryItem> inventoryItems =
+                inventoryItemService.findAll();
+
+        // Count the total number of inventory records
+        long totalItems = inventoryItems.size();
+
+        // Calculate the total quantity of inventory
+        long totalQuantity = inventoryItems.stream()
+                .mapToLong(InventoryItem::getQuantity)
+                .sum();
+
+        // Count items that are in stock
+        long inStock = inventoryItems.stream()
+                .filter(item -> "In Stock".equals(item.getStatus()))
+                .count();
+
+        // Count items that are low in stock
+        long lowStock = inventoryItems.stream()
+                .filter(item -> "Low Stock".equals(item.getStatus()))
+                .count();
+
+        // Count items that are out of stock
+        long outOfStock = inventoryItems.stream()
+                .filter(item -> "Out of Stock".equals(item.getStatus()))
+                .count();
+
+        // Pass inventory data to the report page
+        theModel.addAttribute("inventoryItems", inventoryItems);
+        theModel.addAttribute("totalItems", totalItems);
+        theModel.addAttribute("totalQuantity", totalQuantity);
+        theModel.addAttribute("inStock", inStock);
+        theModel.addAttribute("lowStock", lowStock);
+        theModel.addAttribute("outOfStock", outOfStock);
+
+        return "inventory-report";
+    }
+
 }

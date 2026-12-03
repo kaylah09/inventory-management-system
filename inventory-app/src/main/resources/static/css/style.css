@@ -1,0 +1,162 @@
+body {
+    background-color: #f1f5f9;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navigation bar */
+.ims-navbar {
+    background-color: #172b4d;
+    padding: 15px 25px;
+}
+
+.ims-navbar .navbar-brand {
+    color: white;
+    font-weight: bold;
+}
+
+.ims-navbar .nav-link {
+    color: #cbd5e1;
+}
+
+.ims-navbar .nav-link:hover {
+    color: white;
+}
+
+.ims-navbar .user-info {
+    color: white;
+    font-size: 14px;
+}
+
+/* Page headings */
+.page-title {
+    color: #172b4d;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.page-description {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Content containers */
+.content-card {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Inventory table */
+.table {
+    background-color: white;
+}
+
+.table thead th {
+    background-color: #172b4d;
+    color: white;
+    vertical-align: middle;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+}
+
+.btn-ims {
+    background-color: #172b4d;
+    color: white;
+    border: 1px solid #172b4d;
+}
+
+.btn-ims:hover {
+    background-color: #29466e;
+    color: white;
+}
+
+/* Inventory status badges */
+.badge {
+    padding: 7px 10px;
+    font-weight: 500;
+    border-radius: 5px;
+}
+
+.badge-success {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.badge-warning {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Form styling */
+.form-control {
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+}
+
+.form-control:focus {
+    border-color: #172b4d;
+    box-shadow: 0 0 0 3px rgba(23, 43, 77, 0.12);
+}
+
+label {
+    font-weight: 600;
+    color: #334155;
+}
+
+/* Login page */
+.login-card {
+    max-width: 450px;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+.ims-footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* Printing */
+@media print {
+    .no-print,
+    .ims-navbar,
+    .ims-footer {
+        display: none !important;
+    }
+
+    body {
+        background-color: white !important;
+    }
+
+    .content-card {
+        border: none;
+        box-shadow: none;
+    }
+}
